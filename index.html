@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormaPro - Plateforme de formations professionnelles</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>FormaPro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#accueil" class="active">Accueil</a></li>
+                <li><a href="#catalogue">Catalogue</a></li>
+                <li><a href="#formations">Formations</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="formateur.html" class="formateur-link"><i class="fas fa-chalkboard-teacher"></i> Espace Formateur</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login" onclick="showLoginModal()">Connexion</button>
+                <button class="btn-register" onclick="showRegisterModal()">Inscription</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Développez vos compétences professionnelles</h1>
+            <p>Plus de 500 formations certifiantes dans tous les domaines</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToCatalogue()">Découvrir les formations</button>
+                <button class="btn-secondary">Devenir formateur</button>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">5000+</span>
+                <span class="stat-label">Apprenants</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">150+</span>
+                <span class="stat-label">Formateurs</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">98%</span>
+                <span class="stat-label">Satisfaction</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue de formations -->
+    <section id="catalogue" class="catalogue">
+        <div class="section-header">
+            <h2>Catalogue de formations</h2>
+            <p>Choisissez parmi nos formations les plus populaires</p>
+        </div>
+
+        <div class="filtres">
+            <input type="text" id="searchInput" placeholder="Rechercher une formation..." onkeyup="filterFormations()">
+            <select id="categoryFilter" onchange="filterFormations()">
+                <option value="all">Toutes les catégories</option>
+                <option value="developpement">Développement</option>
+                <option value="marketing">Marketing</option>
+                <option value="design">Design</option>
+                <option value="gestion">Gestion de projet</option>
+                <option value="data">Data Science</option>
+            </select>
+            <select id="levelFilter" onchange="filterFormations()">
+                <option value="all">Tous les niveaux</option>
+                <option value="debutant">Débutant</option>
+                <option value="intermediaire">Intermédiaire</option>
+                <option value="avance">Avancé</option>
+            </select>
+        </div>
+
+        <div class="formations-grid" id="formationsGrid">
+            <!-- Les formations seront chargées dynamiquement via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Section Inscription et Paiement -->
+    <section class="inscription-section" id="inscription">
+        <div class="section-header">
+            <h2>Inscription à une formation</h2>
+            <p>Processus simple et sécurisé</p>
+        </div>
+
+        <div class="inscription-container">
+            <div class="formation-resume" id="formationResume">
+                <!-- Résumé de la formation sélectionnée -->
+            </div>
+
+            <form id="inscriptionForm" class="inscription-form" onsubmit="handleInscription(event)">
+                <div class="form-group">
+                    <label for="nom"><i class="fas fa-user"></i> Nom complet</label>
+                    <input type="text" id="nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone"><i class="fas fa-phone"></i> Téléphone</label>
+                    <input type="tel" id="telephone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="formation"><i class="fas fa-book"></i> Formation choisie</label>
+                    <select id="formation" required onchange="updateFormationResume()">
+                        <option value="">Sélectionnez une formation</option>
+                    </select>
+                </div>
+
+                <div class="payment-section">
+                    <h3><i class="fas fa-credit-card"></i> Informations de paiement</h3>
+                    
+                    <div class="payment-methods">
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="card" checked>
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            Carte bancaire
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="paypal">
+                            <i class="fab fa-paypal"></i>
+                            PayPal
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="bank">
+                            <i class="fas fa-university"></i>
+                            Virement bancaire
+                        </label>
+                    </div>
+
+                    <div id="cardDetails" class="card-details">
+                        <div class="form-group">
+                            <label for="cardNumber">Numéro de carte</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">Date d'expiration</label>
+                                <input type="text" id="expiry" placeholder="MM/AA">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prix-total">
+                    <span>Total à payer:</span>
+                    <span class="montant" id="montantTotal">0 €</span>
+                </div>
+
+                <button type="submit" class="btn-payer">
+                    <i class="fas fa-lock"></i> Payer et s'inscrire
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Section Suivi de présence -->
+    <section class="presence-section">
+        <div class="section-header">
+            <h2>Suivi de présence</h2>
+            <p>Gérez vos présences aux formations</p>
+        </div>
+
+        <div class="presence-container">
+            <div class="presence-calendar">
+                <div class="calendar-header">
+                    <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <h3 id="currentMonth">Mars 2024</h3>
+                    <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-weekdays">
+                    <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+                </div>
+                <div class="calendar-days" id="calendarDays">
+                    <!-- Jours du calendrier générés dynamiquement -->
+                </div>
+            </div>
+
+            <div class="presence-list">
+                <h3>Mes présences</h3>
+                <div class="presence-stats">
+                    <div class="stat">
+                        <span class="label">Présent:</span>
+                        <span class="value" id="presentCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Absent:</span>
+                        <span class="value" id="absentCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Retard:</span>
+                        <span class="value" id="retardCount">0</span>
+                    </div>
+                </div>
+
+                <div class="presence-history" id="presenceHistory">
+                    <!-- Historique des présences -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Évaluations et certificats -->
+    <section class="evaluations-section">
+        <div class="section-header">
+            <h2>Évaluations et certificats</h2>
+            <p>Suivez votre progression et obtenez vos certificats</p>
+        </div>
+
+        <div class="evaluations-container">
+            <div class="progress-courses">
+                <h3>Formations en cours</h3>
+                <div id="enCoursList" class="en-cours-list">
+                    <!-- Liste des formations en cours -->
+                </div>
+            </div>
+
+            <div class="certificats">
+                <h3>Mes certificats</h3>
+                <div id="certificatsList" class="certificats-list">
+                    <!-- Liste des certificats obtenus -->
+                </div>
+            </div>
+
+            <div class="evaluations">
+                <h3>Évaluations à venir</h3>
+                <div id="evaluationsList" class="evaluations-list">
+                    <!-- Liste des évaluations -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Statistiques de satisfaction -->
+    <section class="statistiques-section">
+        <div class="section-header">
+            <h2>Statistiques de satisfaction</h2>
+            <p>La qualité de nos formations en chiffres</p>
+        </div>
+
+        <div class="statistiques-container">
+            <div class="statistiques-globales">
+                <div class="stat-cercle">
+                    <div class="cercle-progress" data-value="98">
+                        <span class="cercle-value">98%</span>
+                    </div>
+                    <p>Taux de satisfaction global</p>
+                </div>
+
+                <div class="stat-details">
+                    <div class="stat-detail">
+                        <span class="label">Recommandation:</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 95%"></div>
+                        </div>
+                        <span class="value">95%</span>
+                    </div>
+                    <div class="stat-detail">
+                        <span class="label">Qualité pédagogique:</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 92%"></div>
+                        </div>
+                        <span class="value">92%</span>
+                    </div>
+                    <div class="stat-detail">
+                        <span class="label">Support technique:</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 88%"></div>
+                        </div>
+                        <span class="value">88%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="avis-recents">
+                <h3>Avis récents</h3>
+                <div class="avis-list" id="avisList">
+                    <!-- Avis des apprenants -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Connexion</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Inscription</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerNom">Nom complet</label>
+                    <input type="text" id="registerNom" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Mot de passe</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirmer le mot de passe</label>
+                    <input type="password" id="registerConfirmPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">S'inscrire</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>FormaPro</h4>
+                <p>La plateforme de référence pour la formation professionnelle</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Liens utiles</h4>
+                <ul>
+                    <li><a href="#">À propos</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">CGV</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                <p><i class="fas fa-envelope"></i> contact@forma-pro.fr</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Rue de la Formation, 75001 Paris</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FormaPro - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

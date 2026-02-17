@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Formateur - FormaPro</title>
+    <link rel="stylesheet" href="formateur.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>FormaPro - Formateur</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Retour à l'accueil</a></li>
+                <li><a href="#dashboard" class="active">Tableau de bord</a></li>
+                <li><a href="#formations">Mes formations</a></li>
+                <li><a href="#contenu">Gestion contenu</a></li>
+                <li><a href="#eleves">Élèves</a></li>
+                <li><a href="#statistiques">Statistiques</a></li>
+            </ul>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Jean Dupont</span>
+                <button class="btn-deconnexion" onclick="deconnexion()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="header-content">
+            <h1>Tableau de bord formateur</h1>
+            <p>Gérez vos formations, vos élèves et votre contenu</p>
+        </div>
+        <div class="header-stats">
+            <div class="stat-card">
+                <i class="fas fa-book-open"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalFormations">6</span>
+                    <span class="stat-label">Formations</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalEleves">127</span>
+                    <span class="stat-label">Élèves</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="noteMoyenne">4.8</span>
+                    <span class="stat-label">Note moyenne</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div class="stat-info">
+                    <span class="stat-value" id="heuresCours">245</span>
+                    <span class="stat-label">Heures de cours</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gestion des formations -->
+    <section id="formations" class="formations-section">
+        <div class="section-header">
+            <h2>Mes formations</h2>
+            <button class="btn-primary" onclick="showAddFormationModal()">
+                <i class="fas fa-plus"></i> Nouvelle formation
+            </button>
+        </div>
+
+        <div class="formations-list" id="formationsList">
+            <!-- Liste des formations chargée dynamiquement -->
+        </div>
+    </section>
+
+    <!-- Upload de contenu -->
+    <section id="contenu" class="contenu-section">
+        <div class="section-header">
+            <h2>Gestion du contenu</h2>
+            <select id="formationSelect" onchange="chargerContenuFormation()">
+                <option value="">Sélectionnez une formation</option>
+            </select>
+        </div>
+
+        <div class="contenu-container">
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Glissez vos fichiers ici</h3>
+                <p>ou</p>
+                <button class="btn-secondary" onclick="document.getElementById('fileInput').click()">
+                    Parcourir
+                </button>
+                <input type="file" id="fileInput" multiple style="display: none;" onchange="handleFileUpload(event)">
+                <p class="upload-info">Formats acceptés: PDF, MP4, PPT, DOC (Max 500 Mo)</p>
+            </div>
+
+            <div class="contenu-liste" id="contenuListe">
+                <h3>Contenu actuel</h3>
+                <!-- Liste du contenu chargée dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gestion des élèves -->
+    <section id="eleves" class="eleves-section">
+        <div class="section-header">
+            <h2>Élèves inscrits</h2>
+            <div class="recherche-eleve">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Rechercher un élève..." onkeyup="rechercherEleve(this.value)">
+            </div>
+        </div>
+
+        <div class="eleves-grid" id="elevesGrid">
+            <!-- Liste des élèves chargée dynamiquement -->
+        </div>
+    </section>
+
+    <!-- Statistiques détaillées -->
+    <section id="statistiques" class="statistiques-section">
+        <div class="section-header">
+            <h2>Statistiques détaillées</h2>
+        </div>
+
+        <div class="statistiques-grid">
+            <div class="stat-chart">
+                <h3>Progression des élèves</h3>
+                <div class="chart-container">
+                    <canvas id="progressionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stat-chart">
+                <h3>Satisfaction par formation</h3>
+                <div class="chart-container">
+                    <canvas id="satisfactionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stat-chart">
+                <h3>Présences mensuelles</h3>
+                <div class="chart-container">
+                    <canvas id="presenceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stat-details">
+                <h3>Performances</h3>
+                <div class="performance-list" id="performanceList">
+                    <!-- Statistiques détaillées -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="addFormationModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeModal('addFormationModal')">&times;</span>
+            <h2>Ajouter une nouvelle formation</h2>
+            <form id="addFormationForm" onsubmit="handleAddFormation(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="titre">Titre de la formation</label>
+                        <input type="text" id="titre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categorie">Catégorie</label>
+                        <select id="categorie" required>
+                            <option value="">Sélectionnez</option>
+                            <option value="developpement">Développement</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="design">Design</option>
+                            <option value="gestion">Gestion de projet</option>
+                            <option value="data">Data Science</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="niveau">Niveau</label>
+                        <select id="niveau" required>
+                            <option value="">Sélectionnez</option>
+                            <option value="debutant">Débutant</option>
+                            <option value="intermediaire">Intermédiaire</option>
+                            <option value="avance">Avancé</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duree">Durée (en mois)</label>
+                        <input type="number" id="duree" min="1" max="24" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prix">Prix (€/mois)</label>
+                        <input type="number" id="prix" min="0" step="50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="places">Nombre de places</label>
+                        <input type="number" id="places" min="1" max="100" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="objectifs">Objectifs pédagogiques (un par ligne)</label>
+                    <textarea id="objectifs" rows="4" placeholder="Maîtriser les bases de...&#10;Savoir créer...&#10;Être capable de..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="prerequis">Prérequis</label>
+                    <input type="text" id="prerequis" placeholder="Connaissances de base en...">
+                </div>
+
+                <div class="form-group">
+                    <label>Image de couverture</label>
+                    <div class="image-upload">
+                        <i class="fas fa-image"></i>
+                        <span>Cliquez pour télécharger une image</span>
+                        <input type="file" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Créer la formation</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="uploadModuleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('uploadModuleModal')">&times;</span>
+            <h2>Ajouter un module</h2>
+            <form id="uploadModuleForm" onsubmit="handleAddModule(event)">
+                <div class="form-group">
+                    <label for="moduleTitre">Titre du module</label>
+                    <input type="text" id="moduleTitre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="moduleDescription">Description</label>
+                    <textarea id="moduleDescription" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="moduleDuree">Durée (heures)</label>
+                    <input type="number" id="moduleDuree" min="1" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Fichiers du module</label>
+                    <div class="module-files">
+                        <div class="file-input-group">
+                            <label>Vidéo</label>
+                            <input type="file" accept="video/*">
+                        </div>
+                        <div class="file-input-group">
+                            <label>PDF</label>
+                            <input type="file" accept=".pdf">
+                        </div>
+                        <div class="file-input-group">
+                            <label>Exercices</label>
+                            <input type="file" accept=".pdf,.doc,.docx">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Ajouter le module</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="formateur.js"></script>
+</body>
+</html>
